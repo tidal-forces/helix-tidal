@@ -1,0 +1,15 @@
+#theme = "catppuccin_mocha"
+theme = "ttox"
+
+
+[keys.normal]
+# send the current LINE, then advance (good for single d1/d2 patterns)
+C-e = ["extend_to_line_bounds", ":pipe-to tidal-send", "collapse_selection", "move_line_down"]
+
+[keys.select]
+# send the current SELECTION (select the whole :{ … :} block, then hit C-e)
+C-e = [":pipe-to tidal-send", "normal_mode"]
+
+[keys.normal.space.t]
+o = ":sh tmux new-window -n tidal 'ghci -ghci-script /Users/tg/code/tidal/startup_boot_data/BootTidal.hs'"
+h = ":sh tmux send-keys -t tidal hush Enter"   # panic button
