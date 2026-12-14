@@ -1,0 +1,29 @@
+setcps (119/60/4)
+
+d1 $ n " 21"  # s "cpu"
+
+
+-- 0  808-K (Kick)
+-- 1  808SIDE (Rimshot/Side Stick)
+-- 2  808-S (Snare)
+-- 3  808CLAP (Hand Clap)
+-- 4  808CHH (Closed Hi-Hat)
+-- 5  808OHH (Open Hi-Hat)
+-- 6  808RIDE (Cymbal/Ride)
+-- 7  808COW (Cowbell)
+-- 8  808TLOW (Low Tom)
+-- 9  808TMID (Mid Tom)
+-- 10 808THIGH (High Tom)
+-- 11 808CNGH (High Conga)
+-- 12 808CNGM (Mid Conga)
+-- 13 808CNGL (Low Conga)
+-- 14 808MARC (Maracas)
+-- 15 808CLAV (Claves)
+--
+-- 16 HIGH-Q  (ptt speaker pop)
+-- 17 RAPNOIS (woodish block)
+-- 18 SCRPUSH (high whee spin)
+-- 19 SCRPULL (low whee spin)
+-- 20 SPARK1  (metal bars)
+-- 21 DRILL1  (low metal spin)
+-- 22 DRILL2  (high metal spin)

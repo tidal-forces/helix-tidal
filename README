@@ -1,0 +1,14 @@
+# helix-tidal
+
+Live-code [TidalCycles](https://tidalcycles.org) from [Helix](https://helix-editor.com), inspired by vim-tidal style: GHCi runs in a tmux split sessino next to Helix, keymaps paste code into it.
+-no LSP
+-no read-back
+-GHCi pane is only feedback
+
+
+# installation
+...install helix
+...install tmux
+...merge this repo's helix/config.toml into ~/.config/helix/config.toml
+...set up bin/tidal-boot and bin/tidal-send on $PATH
+...start tmux

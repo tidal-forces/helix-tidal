@@ -1,0 +1,6 @@
+# treat .tidal files as a programming language a la .hs
+[[language]]
+name = "tidal"
+file-types = ["tidal"]
+grammar = "haskell"
+language-servers = []
