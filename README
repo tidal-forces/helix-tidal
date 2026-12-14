@@ -7,8 +7,35 @@ Live-code [TidalCycles](https://tidalcycles.org) from [Helix](https://helix-edit
 
 
 # installation
+
+As usual:
+Haskell
+Tidal
+Supercollider
+
+Also:
 ...install helix
 ...install tmux
 ...merge this repo's helix/config.toml into ~/.config/helix/config.toml
 ...set up bin/tidal-boot and bin/tidal-send on $PATH
 ...start tmux
+
+
+
+# boot file
+
+bin/tidal-boot is like in vim-tidal
+- $TIDAL_BOOT_PATH
+- BootTidal.hs etc (in current directory, then checks via ghci)
+
+
+# how helix communicates with ghci
+
+NB: porting vim-tidal's _EscapeText_tidal in ftplugin/tidal.vim lines 14-48
+
+parsing:
+1. remove the line bread \r, replace tab with spaces (4) 
+2. remove leading/ trailing blank lines
+3. split at blank lines to get code blocks
+4. if code blck is multi-line, wrap in the ghci ":{ ... :}" syntax
+5. terminate line with \n (???) 
