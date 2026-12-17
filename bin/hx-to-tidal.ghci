@@ -1,0 +1,77 @@
+
+-- """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+-- " Functions
+-- """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+-- 
+-- let s:not_prefixable_keywords = [ "import", "data", "instance", "class", "{-#", "type", "case", "do", "let", "default", "foreign", "--"]
+--
+
+trimBlank :: String -> String
+-- TBD
+
+
+-- " guess correct number of spaces to indent
+-- " (tabs are not allowed)
+-- function! Get_indent_string()
+--     return repeat(" ", 4)
+-- endfunction
+-- 
+-- " replace tabs by spaces
+-- function! Tab_to_spaces(text)
+--     return substitute(a:text, "	", Get_indent_string(), "g")
+-- endfunction
+expandTabs :: String -> String
+expandTabs = concatMap expand
+  where
+    expand '\t' = "    "
+    expand '\r' = ""
+    expand c    = [c]
+
+-- " Wrap in :{ :} if there's more than one line
+-- function! Wrap_if_multi(lines)
+--     if len(a:lines) > 1
+--         return [":{"] + a:lines + [":}"]
+--     else
+--         return a:lines
+--     endif
+-- endfunction
+formatBlock :: [String] -> String
+formatBlock [] = ""
+formatBlock [x] = x
+formatBlock xs = unlines $ [":{" ++ xs ++ ":}"]
+
+
+wrapBlock :: String -> String
+wrapBlock txt = ":{\n" ++ txt ++ "\n:}"
+-- 
+-- " change string into array of lines
+-- function! Lines(text)
+--     return split(a:text, "\n")
+-- endfunction
+--
+splitBlocks :: [String] -> [String]
+-- TBD, also signature TBD
+
+-- 
+-- " change lines back into text
+-- function! Unlines(lines)
+--     if g:tidal_target == "tmux"
+--         " Without this, the user has to manually submit a newline each time
+--         " they evaluate an expression with `ctrl e`.
+--         return join(a:lines, "\n") . "\n"
+--     else
+--         return join(a:lines, "\n")
+--     endif
+-- endfunction
+formatTidal :: String -> String
+-- composition; TBD, first draft below
+formatTidal =
+    unlines
+    . map formatBlock
+    . splitBlocks
+    . lines
+    . expandTabs
+
+
+hxSend :: String -> IO String
+-- TBD
