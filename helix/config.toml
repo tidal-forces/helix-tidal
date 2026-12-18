@@ -55,7 +55,14 @@ t = "@mip:pipe-to<space>tidal-send<ret>;"
 # T = send only the selected text
 T = [":pipe-to tidal-send", "collapse_selection", "normal_mode"]
 # l send a single line even within block and even with selected text
-l = ["extend_to_line_bounds", ":pipe-to tidal-send", "collapse_selection", "move_line_down"]
+l = [
+  "normal_mode",
+  "collapse_selection",
+  "extend_to_line_bounds",
+  ":pipe-to tidal-send",
+  "collapse_selection",
+  "move_line_down"
+  ]
 
 # h hush
 h = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" hush Enter'
@@ -96,7 +103,7 @@ C-h = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" hush Enter'
 C-S-q = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" hush Enter ":quit" Enter'
   
 # t send whole block or line
-C-t = "@mip:pipe-to<space>tidal-send<ret>;"
+C-t = "@<esc><C-s>mip:pipe-to<space>tidal-send<ret>;<C-o>i"
 # l send a single line even within block
 C-l = ["extend_to_line_bounds", ":pipe-to tidal-send", "collapse_selection", "move_line_down"]
 
@@ -112,7 +119,14 @@ C-t = "@mip:pipe-to<space>tidal-send<ret>;"
 # T = send only the selected text
 C-S-t = [":pipe-to tidal-send", "collapse_selection", "normal_mode"]
 # l send a single line even within block and even with selected text
-C-l = ["extend_to_line_bounds", ":pipe-to tidal-send", "collapse_selection", "move_line_down"]
+C-l = [
+    "normal_mode",
+    "collapse_selection",
+    "extend_to_line_bounds",
+    ":pipe-to tidal-send",
+    "collapse_selection",
+    "move_line_down"
+    ]
 
 # h hush
 C-h = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" hush Enter'
