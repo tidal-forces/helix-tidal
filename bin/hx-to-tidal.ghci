@@ -1,17 +1,14 @@
 
--- """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
--- " Functions
--- """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
--- 
---
-:{
--- trimBlank :: String -> String
--- TBD
--- maybe handled by heilx's mip
+-- """""""""""""""""""""""""""""""""""""""""""""""""""""
+-- functions loaded by ghci for parsing to tidal
+-- """""""""""""""""""""""""""""""""""""""""""""""""""""
 
--- " guess correct number of spaces to indent
--- " (tabs are not allowed)
--- " replace tabs by spaces
+import System.IO (readFile')
+import System.Directory (removeFile)
+
+:{
+
+-- replace tabs by spaces and fix lines
 expandTabs :: String -> String
 expandTabs = concatMap expand
   where
@@ -19,53 +16,23 @@ expandTabs = concatMap expand
     expand '\r' = ""
     expand c    = [c]
 
--- " Wrap in :{ :} if there's more than one line
--- formatBlock :: [String] -> String
--- formatBlock [] = ""
--- formatBlock [x] = x
--- formatBlock xs = unlines $ [":{" ++ xs ++ ":}"]
--- maybe handled by heilx's mip
-
-
-
+-- wrap in :{ :} , blocks handled by helix's mip
 wrapBlock :: String -> String
 wrapBlock str = ":{\n" ++ str ++ "\n:}"
 
-
-
-
-
--- " change string into array of lines
---
--- splitBlocks :: [String] -> [String]
--- TBD, also signature TBD
--- maybe handled by heilx's mip
-
-
--- 
--- " change lines back into text
-
-
-
--- composition; TBD, first draft below
--- formatTidal :: String -> String
--- formatTidal =
---     unlines
---     . map formatBlock
---     . splitBlocks
---     . lines
---     . expandTabs
+-- composition of the the above
 formatTidal :: String -> String
 formatTidal = wrapBlock . expandTabs
 
-
+-- get $file from hx, send to ghci via formatTidal, delete it
 hxSend :: FilePath -> IO String
 hxSend file = do
-    str <- readFile file
-    return (formatTidal str)
-:}
--- pure (formatTidal txt)
+    str <- readFile' file         -- need non-lazy readFile'
+    removeFile file
+    pure (formatTidal str)
+-- return (formatTidal txt)
 -- hxSend file = formatTidal <$> readFile file
 -- hxSend = fmap formatTidal . readFile
+:}
 
 :def hxsend hxSend
