@@ -2,28 +2,117 @@
 theme = "ttox"
 
 
-[keys.normal]
-# send the current LINE, then advance (good for single d1/d2 patterns)
-C-e = ["extend_to_line_bounds", ":pipe-to tidal-send", "collapse_selection", "move_line_down"]
-# ?? mip
-
-
-[keys.select]
-# send the current SELECTION (select the whole :{ … :} block, then hit C-e)
-C-e = [":pipe-to tidal-send", "normal_mode"]
-
 [keys.normal.space.t]
-o = ":sh tmux new-window -n tidal tidal-boot"
-h = ":sh tmux send-keys -t tidal hush Enter"
-# b = :sh tidal-boot
-# R = ...kill server and reboot
-# t = send whole section
+# b tidal-boot
+b = ":sh tmux new-window -n tidal tidal-boot"
+# Q quit
+Q = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" hush Enter ":quit" Enter'
+# R restart tidal
+R = [
+  ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" ":quit" Enter',
+  ":sh tmux new-window -n tidal tidal-boot"
+  ]
+  
+# t send whole block or line
 t = "@mip:pipe-to<space>tidal-send<ret>;"
-# s = send a single line
-s = ["extend_to_line_bounds", ":pipe-to tidal-send", "collapse_selection"]
-# ...d1 etc silenc
-# q = quit
+# l send a single line even within block
+l = ["extend_to_line_bounds", ":pipe-to tidal-send", "collapse_selection", "move_line_down"]
+
+# h hush
+h = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" hush Enter'
+# 1 silence d1 
+1 = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" "d1 silence" Enter'
+# 2 silence d2 
+2 = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" "d2 silence" Enter'
+# 3 silence d3 
+3 = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" "d3 silence" Enter'
+# 4 silence d4 
+4 = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" "d4 silence" Enter'
+# 5 silence d5 
+5 = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" "d5 silence" Enter'
+# 6 silence d6 
+6 = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" "d6 silence" Enter'
+# 7 silence d7 
+7 = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" "d7 silence" Enter'
+# 8 silence d8
+8 = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" "d8 silence" Enter'
+# 9 silence d9
+9 = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" "d9 silence" Enter'
 
 [keys.select.space.t]
-# s = send a single line
+# b tidal-boot
+b = ":sh tmux new-window -n tidal tidal-boot"
+# Q quit
+Q = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" hush Enter ":quit" Enter'
+# R restart tidal
+R = [
+  ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" ":quit" Enter',
+  ":sh tmux new-window -n tidal tidal-boot"
+  ]
+  
+# t send whole block or line even with selected text
+t = "@mip:pipe-to<space>tidal-send<ret>;"
+# T = send only the selected text
+T = [":pipe-to tidal-send", "collapse_selection", "normal_mode"]
+# l send a single line even within block and even with selected text
+l = ["extend_to_line_bounds", ":pipe-to tidal-send", "collapse_selection", "move_line_down"]
 
+# h hush
+h = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" hush Enter'
+# 1 silence d1 
+1 = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" "d1 silence" Enter'
+# 2 silence d2 
+2 = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" "d2 silence" Enter'
+# 3 silence d3 
+3 = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" "d3 silence" Enter'
+# 4 silence d4 
+4 = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" "d4 silence" Enter'
+# 5 silence d5 
+5 = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" "d5 silence" Enter'
+# 6 silence d6 
+6 = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" "d6 silence" Enter'
+# 7 silence d7 
+7 = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" "d7 silence" Enter'
+# 8 silence d8
+8 = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" "d8 silence" Enter'
+# 9 silence d9
+9 = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" "d9 silence" Enter'
+
+
+[keys.normal]
+# Q quit
+C-S-q = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" hush Enter ":quit" Enter'
+  
+# t send whole block or line
+C-t = "@mip:pipe-to<space>tidal-send<ret>;"
+# l send a single line even within block
+C-l = ["extend_to_line_bounds", ":pipe-to tidal-send", "collapse_selection", "move_line_down"]
+
+# h hush
+C-h = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" hush Enter'
+
+[keys.insert]
+# Q quit
+C-S-q = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" hush Enter ":quit" Enter'
+  
+# t send whole block or line
+C-t = "@mip:pipe-to<space>tidal-send<ret>;"
+# l send a single line even within block
+C-l = ["extend_to_line_bounds", ":pipe-to tidal-send", "collapse_selection", "move_line_down"]
+
+# h hush
+C-h = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" hush Enter'
+
+[keys.select]
+# Q quit
+C-S-q = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" hush Enter ":quit" Enter'
+  
+# t send whole block or line even with selected text
+C-t = "@mip:pipe-to<space>tidal-send<ret>;"
+# T = send only the selected text
+C-S-t = [":pipe-to tidal-send", "collapse_selection", "normal_mode"]
+# l send a single line even within block and even with selected text
+C-l = ["extend_to_line_bounds", ":pipe-to tidal-send", "collapse_selection", "move_line_down"]
+
+# h hush
+C-h = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" hush Enter'
