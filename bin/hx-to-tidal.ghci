@@ -59,6 +59,13 @@ formatTidal :: String -> String
 formatTidal = wrapBlock . expandTabs
 
 
--- hxSend :: String -> IO String
--- TBD
+hxSend :: FilePath -> IO String
+hxSend file = do
+    str <- readFile file
+    return (formatTidal str)
 :}
+-- pure (formatTidal txt)
+-- hxSend file = formatTidal <$> readFile file
+-- hxSend = fmap formatTidal . readFile
+
+:def hxsend hxSend

@@ -1,0 +1,10 @@
+  set file (mktemp)
+  echo '2 + 2' > $file
+  echo $file
+
+# ghci -ghci-script ./hx-to-tidal.ghci
+# :hxsend /temp/path
+
+
+printf 'sum\n\t[1, 2, 3, 4]\n' > $file
+ghci -ghci-script ./hx-to-tidal.ghci
