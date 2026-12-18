@@ -1,0 +1,18 @@
+teg@m4box ~/C/h/h/bin (master) [1]> ghci -ghci-script "./hx-to-tidal.ghci"
+Loaded package environment from /Users/teg/.ghc/aarch64-darwin-9.10.3/environments/default
+GHCi, version 9.10.3: https://www.haskell.org/ghc/  :? for help
+Loaded GHCi configuration from ./hx-to-tidal.ghci
+ghci> expandTabs "hello\tworld\r\n"
+"hello    world\n"
+ghci> wrapBlock "d1 $ s \"bd sn\""
+":{\nd1 $ s \"bd sn\"\n:}"
+ghci>  formatTidal "d1 $ s \"bd sn\"\r\n\t# gain 0.8"
+":{\nd1 $ s \"bd sn\"\n    # gain 0.8\n:}"
+ghci> putStrLn $ formatTidal "d1 $ s \"bd sn\"\r\n\t# gain 0.8"
+:{
+d1 $ s "bd sn"
+    # gain 0.8
+:}
+ghci> :def test (\s -> return (formatTidal s))
+ghci> :test 2 + 2
+4

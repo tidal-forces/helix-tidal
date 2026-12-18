@@ -1,25 +1,17 @@
 
--- """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+-- """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 -- " Functions
--- """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+-- """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 -- 
--- let s:not_prefixable_keywords = [ "import", "data", "instance", "class", "{-#", "type", "case", "do", "let", "default", "foreign", "--"]
 --
-
-trimBlank :: String -> String
+:{
+-- trimBlank :: String -> String
 -- TBD
-
+-- maybe handled by heilx's mip
 
 -- " guess correct number of spaces to indent
 -- " (tabs are not allowed)
--- function! Get_indent_string()
---     return repeat(" ", 4)
--- endfunction
--- 
 -- " replace tabs by spaces
--- function! Tab_to_spaces(text)
---     return substitute(a:text, "	", Get_indent_string(), "g")
--- endfunction
 expandTabs :: String -> String
 expandTabs = concatMap expand
   where
@@ -28,50 +20,45 @@ expandTabs = concatMap expand
     expand c    = [c]
 
 -- " Wrap in :{ :} if there's more than one line
--- function! Wrap_if_multi(lines)
---     if len(a:lines) > 1
---         return [":{"] + a:lines + [":}"]
---     else
---         return a:lines
---     endif
--- endfunction
-formatBlock :: [String] -> String
-formatBlock [] = ""
-formatBlock [x] = x
-formatBlock xs = unlines $ [":{" ++ xs ++ ":}"]
+-- formatBlock :: [String] -> String
+-- formatBlock [] = ""
+-- formatBlock [x] = x
+-- formatBlock xs = unlines $ [":{" ++ xs ++ ":}"]
+-- maybe handled by heilx's mip
+
 
 
 wrapBlock :: String -> String
-wrapBlock txt = ":{\n" ++ txt ++ "\n:}"
--- 
+wrapBlock str = ":{\n" ++ str ++ "\n:}"
+
+
+
+
+
 -- " change string into array of lines
--- function! Lines(text)
---     return split(a:text, "\n")
--- endfunction
 --
-splitBlocks :: [String] -> [String]
+-- splitBlocks :: [String] -> [String]
 -- TBD, also signature TBD
+-- maybe handled by heilx's mip
+
 
 -- 
 -- " change lines back into text
--- function! Unlines(lines)
---     if g:tidal_target == "tmux"
---         " Without this, the user has to manually submit a newline each time
---         " they evaluate an expression with `ctrl e`.
---         return join(a:lines, "\n") . "\n"
---     else
---         return join(a:lines, "\n")
---     endif
--- endfunction
-formatTidal :: String -> String
+
+
+
 -- composition; TBD, first draft below
-formatTidal =
-    unlines
-    . map formatBlock
-    . splitBlocks
-    . lines
-    . expandTabs
+-- formatTidal :: String -> String
+-- formatTidal =
+--     unlines
+--     . map formatBlock
+--     . splitBlocks
+--     . lines
+--     . expandTabs
+formatTidal :: String -> String
+formatTidal = wrapBlock . expandTabs
 
 
-hxSend :: String -> IO String
+-- hxSend :: String -> IO String
 -- TBD
+:}

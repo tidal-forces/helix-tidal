@@ -5,8 +5,7 @@ theme = "ttox"
 [keys.normal]
 # send the current LINE, then advance (good for single d1/d2 patterns)
 C-e = ["extend_to_line_bounds", ":pipe-to tidal-send", "collapse_selection", "move_line_down"]
-# ?? @mip
-# :pipe-to tidal-send<ret>
+# ?? mip
 
 
 [keys.select]
@@ -14,12 +13,14 @@ C-e = ["extend_to_line_bounds", ":pipe-to tidal-send", "collapse_selection", "mo
 C-e = [":pipe-to tidal-send", "normal_mode"]
 
 [keys.normal.space.t]
-o = ":sh tmux new-window -n tidal 'ghci -ghci-script /Users/tg/code/tidal/startup_boot_data/BootTidal.hs'"
+o = ":sh tmux new-window -n tidal tidal-boot"
 h = ":sh tmux send-keys -t tidal hush Enter"
 # b = :sh tidal-boot
 # R = ...kill server and reboot
 # t = send whole section
+t = "@mip:pipe-to<space>tidal-send<ret>;"
 # s = send a single line
+s = ["extend_to_line_bounds", ":pipe-to tidal-send", "collapse_selection"]
 # ...d1 etc silenc
 # q = quit
 
