@@ -1,7 +1,5 @@
 
--- """""""""""""""""""""""""""""""""""""""""""""""""""""
 -- functions loaded by ghci for parsing to tidal
--- """""""""""""""""""""""""""""""""""""""""""""""""""""
 
 import System.IO (readFile')
 import System.Directory (removeFile)
@@ -25,14 +23,12 @@ formatTidal :: String -> String
 formatTidal = wrapBlock . expandTabs
 
 -- get $file from hx, send to ghci via formatTidal, delete it
+-- need non-lazy readFile'
 hxSend :: FilePath -> IO String
 hxSend file = do
-    str <- readFile' file         -- need non-lazy readFile'
+    str <- readFile' file
     removeFile file
     pure (formatTidal str)
--- return (formatTidal txt)
--- hxSend file = formatTidal <$> readFile file
--- hxSend = fmap formatTidal . readFile
 :}
 
 :def hxsend hxSend

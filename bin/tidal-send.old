@@ -1,6 +1,0 @@
-#!/bin/sh
-# Pipe stdin into the tmux window named "tidal" and evaluate it.
-target="${TIDAL_TARGET:-tidal}"
-tmux load-buffer -b hx-tidal -                 # stdin -> tmux buffer
-tmux paste-buffer -d -b hx-tidal -t "$target"  # paste literally (-d deletes buffer after)
-tmux send-keys -t "$target" Enter              # evaluate the line/block
