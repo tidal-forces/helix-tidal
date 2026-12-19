@@ -1,0 +1,6 @@
+# treat .tidal files as Haskell
+
+[[language]]
+name = "haskell"
+file-types = ["hs", "hs-boot", "tidal"]
+language-servers = []
