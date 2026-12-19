@@ -50,6 +50,7 @@ As usual, please set up:
 1. Haskell
 2. Tidal
 3. Supercollider
+
 please see [TidalCycles Docs](https://tidalcycles.org/docs/) for a comprehensive guide
 
 Also, if not already on your system:
@@ -62,6 +63,7 @@ you may add hx-tidal to your $PATH if you wish.
 
 to begin live-coding!:
 - simply run bin/hx-tidal with a *.tidal file (new or existing).
+
 If no .tidal file is specified, EXAMPLE.tidal will open; N.B. it presumes you have the samples-extra sample pack installed. Please see yaxu's excellent tutorial at [TidalCycles Course I](https://tidalcycles.org/docs/patternlib/tutorials/course1) for how to get ahold of it.
 
 ## ghci in tmux
@@ -96,42 +98,38 @@ bin/tidal-boot starts ghci with appropriate
 
 like vim, there are 3 modes in helix: normal, visual and insert.
 
-- in normal and visual modes, pressing <spacebar> will open a context menu.
-- in all three modes, there is the option to select text, either with <shift-arrow> keys or with the mouse
-- in insert mode, the <spacebar> context menu is not available.
+- in normal and visual modes, pressing `spacebar` will open a context menu.
+- in all three modes, there is the option to select text, either with `shift-arrow` keys or with the mouse
+- in insert mode, the `spacebar` context menu is not available.
 
 the following keybindings are pre-mapped in ./helix/config.toml, though you may change them to whatever is most ergonomic to your needs:
 
 ## `spacebar` menu
-  
-- `spacebar+t+Q` quit tidal/ ghci and close pane
-- `spacebar+t+b` boot tidal if previously quit
-- `spacebar+t+R` restart tidal
 
-- `spacebar+t+t` send whole block or line to tidal (even if there is selected text)
-- `spacebar+t+T` send only the selected text
-- `spacebar+t+l` send a single line even within block and increment line (even if there is selected text)
+available in normal and select modes:
 
-- `spacebar+t+h` hush
-- `spacebar+t+1` silence d1
-- `spacebar+t+2` silence d2
-- `spacebar+t+3` silence d3
-- `spacebar+t+4` silence d4
-- `spacebar+t+5` silence d5
-- `spacebar+t+6` silence d6
-- `spacebar+t+7` silence d7
-- `spacebar+t+8` silence d8
-- `spacebar+t+9` silence d9
+| key | action |
+|-----|--------|
+| `space t Q` | quit tidal and close ghci window |
+| `space t b` | boot tidal |
+| `space t R` | restart tidal |
+| `space t t` | evaluate block |
+| `space t T` | evaluate selection |
+| `space t l` | evaluate line and advance |
+| `space t h` | hush |
+| `space t 1–9` | silence d1–d9 |
 
 ## `ctrl` keys
 
-- `ctrl+shift+q` quit tidal/ ghci and close pane
+available in normal, select and insert modes:
 
-- `ctrl+t` send whole block or line to tidal (even if there is selected text)
-- `ctrl+shift+t` send only the selected text
-- `ctrl+l` send a single line even within block and increment line (even if there is selected text)
-
-- `ctrl+h` hush
+| key | action |
+|-----|--------|
+| `ctrl+shift+q` | quit tidal and close ghci window |
+| `ctrl+t` | evaluate block |
+| `ctrl+shift+t` | evaluate selection (select mode only) |
+| `ctrl+l` | evaluate line and advance |
+| `ctrl+h` | hush |
 
 # how helix communicates with ghci
 
