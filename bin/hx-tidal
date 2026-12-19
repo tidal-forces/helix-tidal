@@ -1,2 +1,3 @@
 #!/bin/sh
-tmux new-session -A -s hx-tidal -n editor hx "$@"
+tmux new-session -A -s hx-tidal -n editor hx "$@" \; \
+    new-window -dS -n tidal tidal-boot

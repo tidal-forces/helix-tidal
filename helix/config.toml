@@ -4,7 +4,7 @@ theme = "ttox"
 
 [keys.normal.space.t]
 # b tidal-boot
-b = ":sh tmux new-window -n tidal tidal-boot"
+b = ":sh tmux new-window -dS -n tidal tidal-boot"
 # Q quit
 Q = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" hush Enter ":quit" Enter'
 # R restart tidal
@@ -41,7 +41,7 @@ h = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" hush Enter'
 
 [keys.select.space.t]
 # b tidal-boot
-b = ":sh tmux new-window -n tidal tidal-boot"
+b = ":sh tmux new-window -dS -n tidal tidal-boot"
 # Q quit
 Q = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" hush Enter ":quit" Enter'
 # R restart tidal
