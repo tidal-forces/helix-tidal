@@ -22,9 +22,11 @@ Work to do once:
 ...set up bin/tidal-boot and bin/tidal-send on $PATH
 
 Every time:
-...start tmux with "***"
-...start hx with a *.tidal file
+start bin/hx-tidal with a *.tidal file
 
+# hx-tidal script
+
+starts appropriate tmux session and opens helix inside
 
 # boot file
 
@@ -43,6 +45,7 @@ NB: not so much like vim-tidal's _EscapeText_tidal though it provided valuable r
 4. if code blck is multi-line, wrap in the ghci ":{ ... :}" syntax
 5. terminate line with \n
 
+NB: 
 --comment about vim-tidal commands
 
 --describe tidal-send
