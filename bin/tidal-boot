@@ -3,4 +3,4 @@
 exec ghci \
     -package directory \
     -ghci-script "$TIDAL_BOOT_PATH" \
-    -ghci-script "./hx-to-tidal.ghci"
+    -ghci-script "./bin/hx-to-tidal.ghci"

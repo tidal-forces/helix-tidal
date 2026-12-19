@@ -1,3 +1,6 @@
 #!/bin/sh
+
+export PATH="$PWD/bin:$PATH"
+
 tmux new-session -A -s hx-tidal -n editor hx "$@" \; \
     new-window -dS -n tidal tidal-boot

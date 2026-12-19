@@ -5,6 +5,21 @@ Live-code [TidalCycles](https://tidalcycles.org) from [Helix](https://helix-edit
 -no read-back
 -GHCi pane is only feedback
 
+# files
+
+helix-tidal/
+├── .helix/
+│   ├── config.toml
+│   └── languages.toml
+├── bin/
+│   ├── hx-tidal
+│   ├── tidal-boot
+│   ├── tidal-send
+│   └── hx-to-tidal.ghci
+├── example.tidal
+├── LICENSE.md
+└── README.md
+
 
 # installation
 
