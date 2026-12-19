@@ -1,8 +1,8 @@
 # helix-tidal
 
-Live-code [TidalCycles](https://tidalcycles.org) from [Helix](https://helix-editor.com), inspired by vim-tidal style: GHCi runs in a tmux split session next to Helix, keymaps paste code into it.
-- no need for an LSP
-- GHCi is the only feedback (in a separate tmux)
+Live-code [TidalCycles](https://tidalcycles.org) from [Helix](https://helix-editor.com), inspired by vim-tidal: ghci runs in a tmux window behind helix,
+- no need to install any LSP
+- ghci provides feedback (in a separate tmux widow)
 
 ````
 ┌─────────────────┐
@@ -12,7 +12,7 @@ Live-code [TidalCycles](https://tidalcycles.org) from [Helix](https://helix-edit
 │    tidal-send   │
 │      │          │
 │      ▼          │
-│    GHCi         │
+│    ghci         │
 └─────────────────┘
        │
        ▼
@@ -48,8 +48,8 @@ helix-tidal/
 
 As usual, please set up:
 1. Haskell
-2. Tidal
-3. Supercollider
+2. Tidal libraries
+3. Supercollider + SuperDirt
 
 please see [TidalCycles Docs](https://tidalcycles.org/docs/) for a comprehensive guide
 
@@ -57,11 +57,12 @@ Also, if not already on your system:
 1. install helix (brew install helix, pacman -S helix, etc)
 2. install tmux (brew install tmux, pacman -S tmux, etc)
 
-you may add hx-tidal to your $PATH if you wish.
+you may add hx-tidal to your $PATH if you wish and run it from wherever; it will still work as long as the bin/ and .helix/ directories are intact.
 
 # starting helix-tidal
 
-to begin live-coding!:
+to begin live-coding:
+- start Supercollider
 - simply run bin/hx-tidal with a *.tidal file (new or existing).
 
 If no .tidal file is specified, EXAMPLE.tidal will open; N.B. it presumes you have the samples-extra sample pack installed. Please see yaxu's excellent tutorial at [TidalCycles Course I](https://tidalcycles.org/docs/patternlib/tutorials/course1) for how to get ahold of it.
@@ -76,7 +77,7 @@ ghci will open in a separate tmux window named "tidal", which you may inspect fo
 
 ## hx-tidal script
 
-starts appropriate tmux session, opens helix and a new ghci instance. ghci will boot tidal once.
+starts tmux session, opens helix and runs a new ghci instance. ghci will then boot tidal once.
 
 ````
 hx-tidal my-file.tidal
@@ -91,14 +92,14 @@ hx-tidal my-file.tidal
 
 bin/tidal-boot starts ghci with appropriate
 - package for imports
-- the usual tidal boot script @ $TIDAL_BOOT_PATH
-- hx-to-tidal.ghci script which sets up parsing
+- the usual tidal boot script at your $TIDAL_BOOT_PATH (if missing, will attempt to find and set this)
+- the hx-to-tidal.ghci script which sets up parsing and hxsend
 
 # using hx-tidal
 
-like vim, there are 3 modes in helix: normal, visual and insert.
+like vim, there are 3 modes in helix: normal, visual and insert:
 
-- in normal and visual modes, pressing `spacebar` will open a context menu.
+- in normal and visual modes, pressing `spacebar` will open a context menu
 - in all three modes, there is the option to select text, either with `shift-arrow` keys or with the mouse
 - in insert mode, the `spacebar` context menu is not available.
 
@@ -134,7 +135,7 @@ available in normal, select and insert modes:
 # how helix communicates with ghci
 
 ````
-Helix
+hx-tidal
   │
   │  selected text (stdin)
   ▼
@@ -143,7 +144,7 @@ tidal-send ──── write ────► temp file
   │  tmux send-keys            │
   │  :hxsend <filepath>        │
   ▼                            │
-GHCi                           │
+ghci                           │
   │                            │
   └── hxSend ◄── read/delete ──┘
         │
@@ -152,7 +153,7 @@ GHCi                           │
               └── wrapBlock
                     │
                     ▼
-              GHCi evaluates
+              ghci evaluates
                     │
                     ▼
                TidalCycles
@@ -177,12 +178,12 @@ hxSend is a function in hx-to-tidal.ghci that
 
 ## hx-to-tidal
 
-helix's mip (match inside paragraph) combined with Haskell string parsing made things really simple! Parsing is done by 3 functions in 7 lines of code, in hx-to-tidal.ghci:
+helix's mip (match inside paragraph) combined with Haskell string parsing makes things really simple! Parsing is done by 3 functions in 7 lines of code, in hx-to-tidal.ghci:
 - expandTabs :: String -> String   --to clean up line breaks and tab spacing
 - wrapBlock :: String -> String    --to wrap in ":{ ... :}" for ghci to handle
 - formatTidal :: String -> String  --to put the above two together
 
-NB: though the parsing functions do not vim-tidal's _EscapeText_tidal, that implementation provided valuable reference that we need to
+NB: though the parsing functions do not resembel vim-tidal's _EscapeText_tidal, that implementation provided valuable reference that we need to
 1. remove the line bread \r, replace tab with 4 spaces 
 2. remove leading/ trailing blank lines
 3. split at blank lines to get code blocks
