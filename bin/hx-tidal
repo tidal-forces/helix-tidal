@@ -1,6 +1,15 @@
 #!/bin/sh
 
+
+case "$1" in
+    "") file="example.tidal" ;;
+    /*) file="$1" ;;
+    *)  file="$PWD/$1" ;;
+esac
+
+cd "$(dirname "$0")/.." || exit 1
+
 export PATH="$PWD/bin:$PATH"
 
-tmux new-session -A -s hx-tidal -n editor hx "$@" \; \
+tmux new-session -A -s hx-tidal -n editor hx "$file" \; \
     new-window -dS -n tidal tidal-boot

@@ -1,5 +1,9 @@
 #!/bin/sh
 
+if [ -z "$TIDAL_BOOT_PATH" ]; then
+    TIDAL_BOOT_PATH=$(ghci -v0 -e 'Paths_tidal.getDataFileName "BootTidal.hs" >>= putStrLn')
+fi
+
 exec ghci \
     -package directory \
     -ghci-script "$TIDAL_BOOT_PATH" \

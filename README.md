@@ -1,8 +1,8 @@
 ### helix-tidal
 
 Live-code [TidalCycles](https://tidalcycles.org) from [Helix](https://helix-editor.com), inspired by vim-tidal style: GHCi runs in a tmux split session next to Helix, keymaps paste code into it.
--no need for an LSP
--GHCi pane is the only feedback
+- no need for an LSP
+- GHCi is the only feedback (in a separate tmux)
 
 ````
 ┌─────────────────┐
@@ -13,7 +13,7 @@ Live-code [TidalCycles](https://tidalcycles.org) from [Helix](https://helix-edit
 │      │          │
 │      ▼          │
 │    GHCi         │
-└──────┬──────────┘
+└─────────────────┘
        │
        ▼
     TidalCycles
@@ -29,7 +29,7 @@ Live-code [TidalCycles](https://tidalcycles.org) from [Helix](https://helix-edit
 ````
 
 # files
-
+````
 helix-tidal/
 ├── .helix/
 │   ├── config.toml
@@ -42,7 +42,7 @@ helix-tidal/
 ├── EXAMPLE.tidal
 ├── LICENSE.md
 └── README.md
-
+````
 
 ## installation
 
@@ -61,8 +61,16 @@ you may add hx-tidal to your $PATH if you wish.
 ## starting helix-tidal
 
 to begin live-coding!:
-simply run bin/hx-tidal with a *.tidal file (new or existing).
+- simply run bin/hx-tidal with a *.tidal file (new or existing).
 If no .tidal file is specified, EXAMPLE.tidal will open; N.B. it presumes you have the samples-extra sample pack installed. Please see yaxu's excellent tutorial at [TidalCycles Course I](https://tidalcycles.org/docs/patternlib/tutorials/course1) for how to get ahold of it.
+
+# ghci in tmux
+
+ghci will open in a separate tmux window named "tidal", which you may inspect for debugging, or navigate back to helix, through the usual tmux shortcuts:
+- `Ctrl-b 1` — switch to GHCi
+- `Ctrl-b 0` — return to Helix
+- `Ctrl-b l` — toggle between the last two windows
+- `Ctrl-b w` — list available windows
 
 # hx-tidal script
 
@@ -94,36 +102,36 @@ like vim, there are 3 modes in helix: normal, visual and insert.
 
 the following keybindings are pre-mapped in ./helix/config.toml, though you may change them to whatever is most ergonomic to your needs:
 
-# spacebar menu
+# `spacebar` menu
   
-- <spacebar+t+Q> quit tidal/ ghci and close pane
-- <spacebar+t+b> boot tidal if previously quit
-- <spacebar+t+R> restart tidal
+- `spacebar+t+Q` quit tidal/ ghci and close pane
+- `spacebar+t+b` boot tidal if previously quit
+- `spacebar+t+R` restart tidal
 
-- <spacebar+t+t> send whole block or line to tidal (even if there is selected text)
-- <spacebar+t+T> send only the selected text
-- <spacebar+t+l> send a single line even within block and increment line (even if there is selected text)
+- `spacebar+t+t` send whole block or line to tidal (even if there is selected text)
+- `spacebar+t+T` send only the selected text
+- `spacebar+t+l` send a single line even within block and increment line (even if there is selected text)
 
-- <spacebar+t+h> hush
-- <spacebar+t+1> silence d1
-- <spacebar+t+2> silence d2
-- <spacebar+t+3> silence d3
-- <spacebar+t+4> silence d4
-- <spacebar+t+5> silence d5
-- <spacebar+t+6> silence d6
-- <spacebar+t+7> silence d7
-- <spacebar+t+8> silence d8
-- <spacebar+t+9> silence d9
+- `spacebar+t+h` hush
+- `spacebar+t+1` silence d1
+- `spacebar+t+2` silence d2
+- `spacebar+t+3` silence d3
+- `spacebar+t+4` silence d4
+- `spacebar+t+5` silence d5
+- `spacebar+t+6` silence d6
+- `spacebar+t+7` silence d7
+- `spacebar+t+8` silence d8
+- `spacebar+t+9` silence d9
 
-# ctrl keys
+# `ctrl` keys
 
-- <ctrl+shift+q> quit tidal/ ghci and close pane
+- `ctrl+shift+q` quit tidal/ ghci and close pane
 
-- <ctrl+t> send whole block or line to tidal (even if there is selected text)
-- <ctrl+shift+t> send only the selected text
-- <ctrl+l> send a single line even within block and increment line (even if there is selected text)
+- `ctrl+t` send whole block or line to tidal (even if there is selected text)
+- `ctrl+shift+t` send only the selected text
+- `ctrl+l` send a single line even within block and increment line (even if there is selected text)
 
-- <ctrl+h> hush
+- `ctrl+h` hush
 
 ## how helix communicates with ghci
 
