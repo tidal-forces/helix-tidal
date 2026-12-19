@@ -1,0 +1,2 @@
+*.ghci linguist-language=Haskell
+*.tidal linguist-language=Haskell
