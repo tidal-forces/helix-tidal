@@ -15,14 +15,15 @@ if ! command -v "$ghci" >/dev/null; then
 fi
 
 # set tidal's boot path and flag if not found
+
+if [ -z "$TIDAL_BOOT_PATH" ]; then
+    TIDAL_BOOT_PATH=$("$ghci" -v0 -e 'Paths_tidal.getDataFileName "BootTidal.hs" >>= putStrLn')
+fi
+
 if [ ! -f "$TIDAL_BOOT_PATH" ]; then
     echo "BootTidal.hs not found"
     sleep 60
     exit 1
-fi
-
-if [ -z "$TIDAL_BOOT_PATH" ]; then
-    TIDAL_BOOT_PATH=$(ghci -v0 -e 'Paths_tidal.getDataFileName "BootTidal.hs" >>= putStrLn')
 fi
 
 exec "$ghci" \
