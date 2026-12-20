@@ -4,7 +4,7 @@ theme = "catppuccin_mocha"
 
 [keys.normal.space.t]
 # b tidal-boot
-b = ":sh tmux new-window -dS -n tidal tidal-boot"
+B = ":sh tmux new-window -dS -n tidal tidal-boot"
 # Q quit
 Q = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" hush Enter ":quit" Enter'
 # R restart tidal
@@ -41,7 +41,7 @@ h = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" hush Enter'
 
 [keys.select.space.t]
 # b tidal-boot
-b = ":sh tmux new-window -dS -n tidal tidal-boot"
+B = ":sh tmux new-window -dS -n tidal tidal-boot"
 # Q quit
 Q = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" hush Enter ":quit" Enter'
 # R restart tidal
@@ -52,8 +52,8 @@ R = [
   
 # t send whole block or line even with selected text
 t = "@mip:pipe-to<space>tidal-send<ret>;"
-# T = send only the selected text
-T = [":pipe-to tidal-send", "collapse_selection", "normal_mode"]
+# e = send only the selected text
+e = [":pipe-to tidal-send", "collapse_selection", "normal_mode"]
 # l send a single line even within block and even with selected text
 l = [
   "normal_mode",
@@ -87,9 +87,6 @@ h = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" hush Enter'
 
 
 [keys.normal]
-# Q quit
-C-S-q = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" hush Enter ":quit" Enter'
-  
 # t send whole block or line
 C-t = "@mip:pipe-to<space>tidal-send<ret>;"
 # l send a single line even within block
@@ -99,9 +96,6 @@ C-l = ["extend_to_line_bounds", ":pipe-to tidal-send", "collapse_selection", "mo
 C-h = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" hush Enter'
 
 [keys.insert]
-# Q quit
-C-S-q = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" hush Enter ":quit" Enter'
-  
 # t send whole block or line
 C-t = "@<esc><C-s>mip:pipe-to<space>tidal-send<ret>;<C-o>i"
 # l send a single line even within block
@@ -111,13 +105,10 @@ C-l = ["extend_to_line_bounds", ":pipe-to tidal-send", "collapse_selection", "mo
 C-h = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" hush Enter'
 
 [keys.select]
-# Q quit
-C-S-q = ':sh tmux send-keys -t "${TIDAL_TARGET:-tidal}" hush Enter ":quit" Enter'
-  
 # t send whole block or line even with selected text
 C-t = "@mip:pipe-to<space>tidal-send<ret>;"
-# T = send only the selected text
-C-S-t = [":pipe-to tidal-send", "collapse_selection", "normal_mode"]
+# e = send only the selected text
+C-e = [":pipe-to tidal-send", "collapse_selection", "normal_mode"]
 # l send a single line even within block and even with selected text
 C-l = [
     "normal_mode",

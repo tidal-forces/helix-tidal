@@ -1,5 +1,5 @@
 #!/bin/sh
-# Pipe stdin into the tmux window named "tidal" and evaluate it.
+# send stdin into the tmux window named "tidal" and evaluate it
 target="${TIDAL_TARGET:-tidal}"
 
 file=$(mktemp)

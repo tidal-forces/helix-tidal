@@ -112,10 +112,10 @@ available in normal and select modes:
 | key | action |
 |-----|--------|
 | `space t Q` | quit tidal and close ghci window |
-| `space t b` | boot tidal |
+| `space t B` | boot tidal |
 | `space t R` | restart tidal |
 | `space t t` | evaluate block |
-| `space t T` | evaluate selection |
+| `space t e` | evaluate selection |
 | `space t l` | evaluate line and advance |
 | `space t h` | hush |
 | `space t 1–9` | silence d1–d9 |
@@ -126,9 +126,8 @@ available in normal, select and insert modes:
 
 | key | action |
 |-----|--------|
-| `ctrl+shift+q` | quit tidal and close ghci window |
 | `ctrl+t` | evaluate block |
-| `ctrl+shift+t` | evaluate selection (select mode only) |
+| `ctrl+e` | evaluate selection (select mode only) |
 | `ctrl+l` | evaluate line and advance |
 | `ctrl+h` | hush |
 
@@ -194,7 +193,7 @@ NB: though the parsing functions do not resembel vim-tidal's _EscapeText_tidal, 
 
 1. better and more documentation
 2. test on older terminals, ssh
-3. reconsider `ctrl` buttons for `shift` and `H`
+3. reconsider `ctrl` buttons for `shift` [done] and `H`
 4. check reboot command and consider purpose
 5. run from an already-started tmux
 6. check ghci version on startup (>=9.0)
