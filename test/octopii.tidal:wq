@@ -1,0 +1,167 @@
+-- 01   CRAWL   |   119 BPM
+do
+  setcps (119/60/4)
+  d1 $ s "cpu2:0*4" # sustain 0.23 # gain 0.96
+  d2 $ s "~ cpu:3 ~ cpu:3" # gain 0.95
+  d3 $ s "[~ cpu:5]*4" # sustain 0.15 # gain 0.93
+  d4 $ note "[0 ~ 7 1 ~ 0 ~ 7]*2" # s "cpu2:16" # legato "[1.42 0.6 0.51 0.96]*4" # gain 0.95
+  d5 $ n "[~ ~ ~ 1] ~ [~ 15] [~ ~ <~ 1> ~]" # s "cpu" # pan 0.61 # gain 0.84
+  d6 $ n "~ ~ ~ <~ [43 39 ~ 37] ~ [43 ~ 48 ~]>" # s "rash" # legato 0.66 # room 0.2 # gain 0.76
+  d7 silence
+  d8 silence
+  d9 silence
+
+-- 02OCTOPUS   |  126 BPM 
+-- (16, 7, 5 steps) -> line up at 35 bars
+do
+  setcps (126/60/4)
+  d1 $ s "cpu2:0*4" # sustain 0.19 # gain 0.96
+  d2 $ stack [s "~ cpu2:2 ~ cpu2:2" # gain 0.86, s "~ ~ ~ cpu:3" # gain 0.86]
+  d3 $ swingBy (1/8) 8 $ n "[~ 6 7 6] [~ 6 7 ~] [~ 6 7 6] [~ ~ 7 <~ 6>]"
+    # s "cpu2" # cut 33 # sustain "[0.06 0.04 0.14 0.05]*4" # gain "[0.8 0.82 0.94 0.86]*4"
+  d4 $ mask "1011010110110101" $ note ("{0 0 7 1 0 3 7}%16" + "{0 0 0 12 0}%16")
+    # s "cpu2:16" # legato "[1.45 0.77 0.48 0.91 0.7 1.3 0.6 0.72]*2"
+    # cutoff (range 420 1960 (slow 7 sine) * cF 1 "ink") # resonance 0.21 # shape 0.16
+    # gain "[0.93 0.87 0.86 0.91 0.85 0.89 0.88 0.91]*2"
+  d5 $ whenmod 4 3 (within' (0.5,0.75) (fast 2)) $ s "~ [~ bsperc:5] [cpu:15 ~ ~ bsperc:6] ~"
+    # pan "0.36 0.64" # gain 0.88
+  d6 $ n "<[~ ~ ~ 43] [~ 48 ~ [~ 46]] ~ [~ ~ 39 [37 36]]>" # s "rash"
+    # sustain 0.105 # pan 0.61 # delay 0.25 # delaytime (45/126) # delayfeedback 0.32 # gain 0.76
+  d7 $ slow 4 $ s "dsynth:1" # note 3 # attack 0.45 # release 2.1
+    # hcutoff 320 # room 0.34 # size 0.78 # gain 0.8
+  d8 $ s "~ ~ ~ <~ ~ ~ [~ cpu:21]>" # speed 0.76 # pan 0.27 # room 0.26 # gain 0.95
+  d9 silence
+
+-- INK
+setF "ink" 0.55
+
+setF "ink" 1.65
+
+setF "ink" 1
+
+-- 03   UNDERTOW  | 119 BPM
+-- snare at beat three, try pull d9 out 1 bar
+do
+  setcps (119/60/4)
+  d1 $ s "[bskick:2 ~ ~ bskick:3] [~ ~ bskick:2 ~] ~ [~ bskick:3 <~ bskick:2> ~]" # gain 0.97
+  d2 $ stack [s "~ ~ bssnare:0 ~" # gain 0.94, s "~ ~ clap:3 [~ ~ ~ <~ cpu:1>]" # gain 0.84]
+  d3 $ swingBy (1/5) 8 $ s "[bshihat:0 ~ bshihat:1 ~] [~ bshihat:1 ~ bshihat:0] [~ bshihat:1]*2 ~"
+    # hcutoff 1700 # gain 0.9
+  d4 $ note "<[0 ~ ~ 0 ~ 7 ~ 3] [0 ~ 12 ~ ~ 1 0 ~]>" # s "dbass:3"
+    # cutoff "310 670 440 <950 380>" # resonance 0.14 # legato "1.32 0.55 0.81 0.61" # gain 0.73
+  d5 $ s "~ [~ cpu2:18] ~ [~ ~ cpu2:21 ~]" # pan "0.29 0.71" # gain 0.91
+  d6 $ n "<[~ ~ 43 ~] [~ [~ 39] ~ [37 36]]>" # s "rash" # sustain 0.17 # room 0.32 # gain 0.77
+  d7 $ slow 2 $ s "dsynth:0" # note 3 # attack 0.32 # release 2.35 # hcutoff 220 # gain 0.79
+  d8 $ slow 2 $ s "~ [~ bsnoise:0]" # speed (-0.83) # pan 0.63 # room 0.33 # gain 0.94
+  d9 $ whenmod 4 3 (within' (0.75,1) (rev . fast 2))
+    $ chop 16 $ loopAt 1 $ s "break:8" # legato 1 # hcutoff 480 # gain 0.87
+
+-- 04  SWAPS 
+-- cpu2:16 for a 303BASS 
+d4 $ note "[0 ~ 7 1 ~ 0 ~ 7]*2" # s "cpu2:16" # legato 0.76 # gain 0.95
+
+-- CRAWL | open filter on accents Eb at fourth bar 
+d4 $ whenmod 4 3 (const $ note "0 ~ 7 1 ~ 0 3 7 0 ~ 7 1 ~ 0 3 1")
+  (note "[0 ~ 7 1 ~ 0 ~ 7]*2")
+  # s "cpu2:16" # legato "[1.38 0.7 0.46 0.91]*4"
+  # cutoff "[480 560 1600 920 380 730 1100 510]*2"
+  # resonance 0.22 # shape 0.14 # gain "[0.93 0.88 0.89 0.91]*4"
+
+-- OCTOPUS | PWM  |try voice 0.12 / 0.38,rate 0.8 / 1.8.
+-- pitch1 -> filter
+d4 $ mask "1011010110110101"
+  $ note ("{0 0 7 1 0 3 7}%16" + "{0 0 0 12 0}%16" - 24)
+  # s "superpwm" # voice 0.24 # semitone 0 # decay 0.32
+  # pitch1 (range 0.58 1.92 (slow 7 sine) * cF 1 "ink")
+  # lfo 0.52 # rate 1.14 # resonance 0.54
+  # legato "[1.45 0.77 0.48 0.91 0.7 1.3 0.6 0.72]*2"
+  # gain "[0.78 0.72 0.74 0.77 0.72 0.76 0.74 0.76]*2"
+
+-- CRAWL |w/ square, C# bends 
+d4 $ note "[-24 ~ -17 -23 ~ -24 ~ -17]*2" # s "supersquare"
+  # voice 0.32 # semitone 0 # decay 0.41 # resonance 0.64
+  # pitch1 "[0.69 1 1.24 1.72 1 0.91 1 1.1]*2" # lfo 0.56
+  # legato "[1.53 0.7 0.52 1.82 0.7 1.21 0.5 0.56]*2"
+  # pF "speedFreq" 1 # accelerate "[0 0 0 -0.0561 0 0 0 0]*2" # gain 0.83
+
+-- CRAWL| saw dry
+d4 $ note "[-24 ~ -17 -23 ~ -24 ~ -17]*2" # s "supersaw"
+  # voice 0.06 # semitone 0 # legato 0.77 # gain 0.8
+  # pitch1 (range 0.48 2.3 $ slow 8 tri) # resonance 0.61
+  # decay 0.39 # lfo 0.84 # rate 2.2 # shape 0.1
+
+--  'rash' |sampled chromatically
+d4 $ n "[12 ~ 19 13 ~ 12 ~ 19]*2" # s "rash" # legato 0.84 # shape 0.19 # gain 0.86
+
+do
+  let riff = "[0 ~ 7 1 ~ 0 ~ 7]*2" :: Pattern Note
+      low = note (riff - 24)
+  d4 $ slowcat
+    [ note riff # s "cpu2:16" # cutoff 840 # resonance 0.21 # shape 0.12 # gain 0.91
+    , low # s "superpwm" # voice 0.24 # pitch1 1.32 # resonance 0.54 # gain 0.76
+    , low # s "supersquare" # voice 0.32 # pitch1 1.14 # resonance 0.64 # gain 0.83
+    , low # s "supersaw" # voice 0.06 # pitch1 0.93 # resonance 0.61 # gain 0.8
+    ] # legato "[1.42 0.6 0.51 0.96]*4" # semitone 0
+
+d1 $ s "cpu:0*4" # sustain 0.21 # gain 0.95
+
+d1 $ s "bskick:2 bskick:2 bskick:2 [bskick:2 ~ ~ <~ bskick:3>]" # gain 0.98
+
+d2 $ s "~ cpu2:3 ~ [cpu2:3 ~ ~ <~ cpu:1>]" # gain 0.94
+
+d2 $ s "~ clap:1 ~ clap:3" # gain 0.88
+
+d3 $ n "[~ 4 5 4]*4" # s "cpu" # cut 33 # gain "[0.8 0.96 0.9 0.97]*4"
+
+d3 $ swingBy (1/6) 8 $ s "[~ bshihat:1 cpu2:9 ~]*4" # sustain 0.09 # gain 0.9
+
+d5 $ s "bsperc:2(5,16,3)" # pan "0.33 0.67" # gain 0.88
+
+d5 $ n "~ [13 ~ 12 ~] ~ [~ 11 ~ 15]" # s "cpu" # sustain 0.095 # gain 0.78
+
+do
+  d1 $ s "cpu2:1*4" # sustain 0.18 # gain 0.92
+  d2 $ s "~ cpu2:3 ~ [cpu2:3 ~ ~ cpu2:4]" # gain 0.91
+  d3 $ swingBy (1/7) 8 $ n "[~ 8 9 8]*4" # s "cpu2" # cut 33 # gain 0.94
+  d5 $ every 4 rev $ s "cpu2:14(5,16,1)" # pan 0.64 # gain 0.89
+
+-- 06 ANSWER
+d6 $ stack
+  [ n "<[~ 43 ~ [~ 39]] [~ ~ 37 36]>" # s "rash" # pan 0.28 # gain 0.78
+  , ((3/16) ~>) $ n "<[~ 43 ~ [~ 39]] [~ ~ 37 36]>" # s "rash" # pan 0.72 # gain 0.7
+  ] # sustain 0.09 # room 0.18
+
+d6 $ note "~ [~ [0,3,7]] ~ <~ [~ [0,7,10]]>" # s "supersquare"
+  # voice 0.43 # semitone 0 # pitch1 0.52 # lfo 0.25 # resonance 0.32
+  # sustain 0.13 # decay 0.56 # room 0.27 # size 0.62 # gain 0.69
+
+-- drone
+d7 $ slow 2 $ note "[-12,-5]" # s "superreese" # detune 0.15 # voice 0.37
+  # attack 0.72 # hold 1.75 # release 1.25 # hcutoff 150
+  # cutoff "<720 950 1290 880>" # room 0.28 # size 0.8 # gain 0.71
+
+d8 $ whenmod 4 3 (within' (0.75,1) (fast 2)) $ stack
+  [ s "[~ foley:61] ~ ~ [~ cpu2:18]" # pan 0.26 # gain 0.8
+  , s "~ ~ ~ <cpu:21 cpu:22>" # pan 0.74 # speed 0.82 # gain 0.84
+  ] # hcutoff 480 # room 0.23
+
+-- 07 BREAK
+d9 $ loopAt 1 $ s "break:8" # hcutoff 550 # gain 0.87
+
+d9 $ whenmod 4 3 (within' (0.5,1) (rev . fast 2))
+  $ chop 16 $ loopAt 2 $ s "break:12"
+  # legato 1 # hcutoff 480 # gain 0.82
+
+once $ n "21 ~ 22 [18 19]" # s "cpu" # orbit 7 # pan "0.28 0.72" # gain 0.84
+
+do
+  d1 silence
+  d2 silence
+  d3 silence
+  d5 silence
+  d8 silence
+  d9 silence
+
+d4 silence
+
+hush

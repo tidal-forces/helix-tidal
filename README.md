@@ -115,7 +115,6 @@ available in normal and select modes:
 | `space t B` | boot tidal |
 | `space t R` | restart tidal |
 | `space t t` | evaluate block |
-| `space t e` | evaluate selection |
 | `space t l` | evaluate line and advance |
 | `space t h` | hush |
 | `space t 1–9` | silence d1–d9 |
@@ -127,7 +126,6 @@ available in normal, select and insert modes:
 | key | action |
 |-----|--------|
 | `ctrl+t` | evaluate block |
-| `ctrl+e` | evaluate selection (select mode only) |
 | `ctrl+l` | evaluate line and advance |
 | `ctrl+h` | hush |
 
@@ -199,3 +197,6 @@ NB: though the parsing functions do not resembel vim-tidal's _EscapeText_tidal, 
 6. check ghci version on startup (>=9.0)
 7. hx-tidal symlink issues?
 8. rework parsing to account for blocks with multiple top-level commands (d1 $ ..., d2 $ ...) or with multiple line breaks if in selection mode
+9. evaluate selection doesn't work
+| `space t e` | evaluate selection |
+| `ctrl+e` | evaluate selection (select mode only) |
