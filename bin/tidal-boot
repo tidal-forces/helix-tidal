@@ -1,10 +1,31 @@
 #!/bin/sh
 
+
+# set ghci and flag if not found
+ghci="${TIDAL_GHCI:-ghci}"
+
+if ! command -v "$ghci" >/dev/null; then
+    PATH="$HOME/.ghcup/bin:$PATH"
+fi
+
+if ! command -v "$ghci" >/dev/null; then
+    echo "tidal-boot: $ghci not found"
+    sleep 60
+    exit 1
+fi
+
+# set tidal's boot path and flag if not found
+if [ ! -f "$TIDAL_BOOT_PATH" ]; then
+    echo "BootTidal.hs not found"
+    sleep 60
+    exit 1
+fi
+
 if [ -z "$TIDAL_BOOT_PATH" ]; then
     TIDAL_BOOT_PATH=$(ghci -v0 -e 'Paths_tidal.getDataFileName "BootTidal.hs" >>= putStrLn')
 fi
 
-exec ghci \
+exec "$ghci" \
     -package directory \
     -ghci-script "$TIDAL_BOOT_PATH" \
     -ghci-script "./bin/hx-to-tidal.ghci"

@@ -63,7 +63,7 @@ you may add hx-tidal to your $PATH if you wish and run it from wherever; it will
 
 to begin live-coding:
 - start Supercollider
-- simply run bin/hx-tidal with a *.tidal file (new or existing).
+- simply run bin/hx-tidal with a *.tidal file (new or existing). Make sure you are not in any tmux session!
 
 If no .tidal file is specified, EXAMPLE.tidal will open; N.B. it presumes you have the samples-extra sample pack installed. Please see yaxu's excellent tutorial at [TidalCycles Course I](https://tidalcycles.org/docs/patternlib/tutorials/course1) for how to get ahold of it.
 

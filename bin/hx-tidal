@@ -1,15 +1,33 @@
 #!/bin/sh
 
+# check for helix and the command name
+if command -v hx >/dev/null; then
+    hx="hx"
+elif command -v helix >/dev/null; then
+    hx="helix"
+else
+    echo "hx-tidal: helix not found"
+    exit 1
+fi
 
+# check for tmux
+if ! command -v tmux >/dev/null; then
+    echo "hx-tidal: tmux not found"
+    exit 1
+fi
+
+command -v tmux >/dev/null || { echo "hx-tidal: tmux not found" >&2; exit 1; }
+
+# fix the path
 case "$1" in
-    "") file="example.tidal" ;;
+    "") file="EXAMPLE.tidal" ;;
     /*) file="$1" ;;
     *)  file="$PWD/$1" ;;
 esac
 
 cd "$(dirname "$0")/.." || exit 1
+    
 
-export PATH="$PWD/bin:$PATH"
-
-tmux new-session -A -s hx-tidal -n editor hx "$file" \; \
+# start tmux
+tmux new-session -A -s hx-tidal -n editor -e PATH="$PWD/bin:$PATH" "$hx" "$file" \; \
     new-window -dS -n tidal tidal-boot
