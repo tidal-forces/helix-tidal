@@ -1,5 +1,10 @@
 #!/bin/sh
 
+# show errora in tmux status line
+fail() {
+    tmux display-message -d 0 "tidal-boot: $1"
+    exit 1
+}
 
 # set ghci and flag if not found
 ghci="${TIDAL_GHCI:-ghci}"
@@ -9,9 +14,7 @@ if ! command -v "$ghci" >/dev/null; then
 fi
 
 if ! command -v "$ghci" >/dev/null; then
-    echo "tidal-boot: $ghci not found"
-    sleep 60
-    exit 1
+    fail "ghci not found"
 fi
 
 # set tidal's boot path and flag if not found
@@ -21,9 +24,7 @@ if [ -z "$TIDAL_BOOT_PATH" ]; then
 fi
 
 if [ ! -f "$TIDAL_BOOT_PATH" ]; then
-    echo "BootTidal.hs not found"
-    sleep 60
-    exit 1
+    fail "BootTidal not found"
 fi
 
 exec "$ghci" \
