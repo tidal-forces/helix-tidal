@@ -189,3 +189,14 @@ NB: though the parsing functions do not resembel vim-tidal's _EscapeText_tidal, 
 3. split at blank lines to get code blocks
 4. if code blck is multi-line, wrap in the ghci ":{ ... :}" syntax
 5. terminate line with \n
+
+# TODO
+
+1. better and more documentation
+2. test on older terminals, ssh
+3. reconsider `ctrl` buttons for `shift` and `H`
+4. check reboot command and consider purpose
+5. run from an already-started tmux
+6. check ghci version on startup (>=9.0)
+7. hx-tidal symlink issues?
+8. rework parsing to account for blocks with multiple top-level commands (d1 $ ..., d2 $ ...) or with multiple line breaks if in selection mode
